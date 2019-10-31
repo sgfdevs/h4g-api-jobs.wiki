@@ -162,9 +162,10 @@ The response is a JSON array of JSON objects. Each JSON object is an event recor
 
 **Example HTTP response header**
 
-`Content-Type: application/json
+```Content-Type: application/json
 X-RateLimit-Limit: 60
-X-RateLimit-Remaining: 59`
+X-RateLimit-Remaining: 59
+```
 
 **Example HTTP response content**
 
@@ -257,9 +258,10 @@ JSON Output Documentation
 
 **Example HTTP response header**
 
-`Content-Type: application/json
+```Content-Type: application/json
 X-RateLimit-Limit: 60
-X-RateLimit-Remaining: 59`
+X-RateLimit-Remaining: 59
+```
 
 **Example HTTP response content**
 
