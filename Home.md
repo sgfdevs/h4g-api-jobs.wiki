@@ -18,15 +18,19 @@ Browse to the [API Dashboard](https://jobs.api.sgf.dev/) to create an account an
 ![API Dashboard](https://imgur.com/sbe5t0m.jpg)
 
 **API Token**
-Each account will receive a unique token. Create multiple accounts if you need additional tokens.
+
+Each account will receive a unique token. Each token is rate limited to 60 requests per minute. You may create multiple accounts if you need additional tokens.
 
 **Webhook URL**
+
 Provide a URL if you would like to receive notifications when new Job records or Event records are added.
 
 **Webhook Last Called**
+
 The last time we attempted to call your webhook and notify you of new Jobs or Events
 
 **Webhook Secret** _(safe to ignore)_
+
 The secret we used to sign the token payload. Read [how signing requests work](https://github.com/spatie/laravel-webhook-server#how-signing-requests-works) if you would like to understand how the payload is signed so you can verify the signature.
 
 
@@ -61,15 +65,90 @@ The only allowed HTTP method is GET.
 
 ***
 
-A lay description of the response followed by more technical details.
+Each event record is identified by a unique ID. The results are ordered by ID. The ordering is not defined by this specification, but it must be consistent between requests for paging reasons. The maximum number of entries should not exceed the maximum page size of INF.
 
-JSON Output Documentation
+The response is a JSON array of JSON objects. Each JSON object is an event record and has the following fields.
 
 <table>
   <tr font="bold">
     <th>Key</th>
     <th>JSON type</th>
     <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>number</td>
+    <td>The ID for this event</td>
+  </tr>
+  <tr>
+    <td>date_begin</td>
+    <td>string</td>
+    <td>The date/time event begins. Format "YYYY-MM-DD hh:ii:ss"</td>
+  </tr>
+  <tr>
+    <td>date_end</td>
+    <td>string</td>
+    <td>The date/time event ends. Format "YYYY-MM-DD hh:ii:ss"</td>
+  </tr>
+  <tr>
+    <td>date_expires</td>
+    <td>string</td>
+    <td>The date/time event listing expires. Do not show the event after this date/time. Format "YYYY-MM-DD hh:ii:ss"</td>
+  </tr>
+  <tr>
+    <td>title</td>
+    <td>string</td>
+    <td>Event Title</td>
+  </tr>
+  <tr>
+    <td>location</td>
+    <td>object</td>
+    <td>Event Location</td>
+  </tr>
+  <tr>
+    <td>event_id</td>
+    <td>number</td>
+    <td>Origin Event ID. This is the ID used by the original event publisher.</td>
+  </tr>
+  <tr>
+    <td>description</td>
+    <td>string</td>
+    <td>Event Description</td>
+  </tr>
+  <tr>
+    <td>phone</td>
+    <td>string</td>
+    <td>Event Contact Phone</td>
+  </tr>
+  <tr>
+    <td>phone</td>
+    <td>string</td>
+    <td>Event Contact Email</td>
+  </tr>
+  <tr>
+    <td>cost</td>
+    <td>number</td>
+    <td>Cost to attend event in USD</td>
+  </tr>
+  <tr>
+    <td>url</td>
+    <td>string</td>
+    <td>URL to event posting</td>
+  </tr>
+  <tr>
+    <td>url_image</td>
+    <td>string</td>
+    <td>URL to event image</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>string</td>
+    <td>Record created timestamp</td>
+  </tr>
+  <tr>
+    <td>updated_at</td>
+    <td>string</td>
+    <td>Record updated timestamp</td>
   </tr>
 </table>
 
