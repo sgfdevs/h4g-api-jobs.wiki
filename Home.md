@@ -89,7 +89,7 @@ X-RateLimit-Remaining: 59`
 
 **Example HTTP response content**
 
-`{
+```{
     "data": [
         {
             "id": 1,
@@ -122,7 +122,7 @@ X-RateLimit-Remaining: 59`
     "links": {
         "self": "/api/event"
     }
-}`
+}```
 
 ## <a name="apiJobs">API Endpoint: Jobs</a>
 
@@ -183,7 +183,7 @@ X-RateLimit-Remaining: 59`
 
 **Example HTTP response content**
 
-`{
+```{
     "data": [
         {
             "id": 1,
@@ -232,7 +232,7 @@ X-RateLimit-Remaining: 59`
     "links": {
         "self": "/api/job"
     }
-}`
+}```
 
 
 <a href="#top">⇡ top</a>
