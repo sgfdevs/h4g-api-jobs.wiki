@@ -4,6 +4,7 @@ Welcome to the Hack 4 Good Jobs API Documentation. This API is used by the [Hack
 
 * <a href="#introduction">Introduction</a>
 * <a href="#apiDashboard">API Dashboard</a>
+* <a href="#apiAuthentication">API Authentication</a>
 * <a href="#apiEvents">API Endpoint: Events</a>
 * <a href="#apiJobs">API Endpoint: Jobs</a>
 
@@ -32,6 +33,51 @@ The last time we attempted to call your webhook and notify you of new Jobs or Ev
 **Webhook Secret** _(safe to ignore)_
 
 The secret we used to sign the token payload. Read [how signing requests work](https://github.com/spatie/laravel-webhook-server#how-signing-requests-works) if you would like to understand how the payload is signed so you can verify the signature.
+
+
+## <a name="apiAuthentication">API Authentication</a>
+
+### Passing Tokens In Requests
+
+There are several ways of passing the API token to your application. We'll discuss each of
+these approaches while using the **Guzzle HTTP library** to demonstrate their usage. You may
+choose any of these approaches based on the needs of your application.
+
+### Query String
+
+Your application's API consumers may specify their token as an api_token query string value:
+
+```
+$response = $client->request('GET', '/api/user?api_token='.$token);
+```
+
+### Request Payload
+
+Your application's API consumers may include their API token in the request's form parameters as an api_token:
+
+```
+$response = $client->request('POST', '/api/user', [
+    'headers' => [
+        'Accept' => 'application/json',
+    ],
+    'form_params' => [
+        'api_token' => $token,
+    ],
+]);
+```
+
+### Bearer Token
+
+Your application's API consumers may provide their API token as a Bearer token in the Authorization header of the request:
+
+```
+$response = $client->request('POST', '/api/user', [
+    'headers' => [
+        'Authorization' => 'Bearer '.$token,
+        'Accept' => 'application/json',
+    ],
+]);
+```
 
 
 ## <a name="apiEvents">API Endpoint: Events</a>
