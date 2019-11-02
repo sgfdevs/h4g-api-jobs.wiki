@@ -16,7 +16,7 @@ This API provides sample job listings and job-related events.
 
 Browse to the [API Dashboard](https://jobs.api.sgf.dev/) to create an account and obtain your API token.
 
-![API Dashboard](https://imgur.com/sbe5t0m.jpg)
+![API Dashboard](https://i.imgur.com/Upeecm2.png)
 
 **API Token**
 
