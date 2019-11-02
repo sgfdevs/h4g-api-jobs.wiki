@@ -48,7 +48,7 @@ choose any of these approaches based on the needs of your application.
 Your application's API consumers may specify their token as an api_token query string value:
 
 ```
-$response = $client->request('GET', '/api/user?api_token='.$token);
+$response = $client->request('GET', '/api/job?api_token='.$token);
 ```
 
 ### Request Payload
@@ -56,7 +56,7 @@ $response = $client->request('GET', '/api/user?api_token='.$token);
 Your application's API consumers may include their API token in the request's form parameters as an api_token:
 
 ```
-$response = $client->request('POST', '/api/user', [
+$response = $client->request('POST', '/api/job', [
     'headers' => [
         'Accept' => 'application/json',
     ],
@@ -71,7 +71,7 @@ $response = $client->request('POST', '/api/user', [
 Your application's API consumers may provide their API token as a Bearer token in the Authorization header of the request:
 
 ```
-$response = $client->request('POST', '/api/user', [
+$response = $client->request('POST', '/api/job', [
     'headers' => [
         'Authorization' => 'Bearer '.$token,
         'Accept' => 'application/json',
