@@ -208,7 +208,8 @@ The response is a JSON array of JSON objects. Each JSON object is an event recor
 
 **Example HTTP request header**
 
-    No headers required unless you are developing a website. Website JavaScript code must pass an "Origin" header containing your website URL.
+    No headers required unless you are developing a website and need CORS. 
+    Your website JS code must pass optional "Origin" header containing your website URL.
 
 **Example HTTP response header**
 
@@ -398,7 +399,8 @@ JSON Output Documentation
 
 **Example HTTP request header**
 
-    No headers required unless you are developing a website. Website JavaScript code must pass an "Origin" header containing your website URL.
+    No headers required unless you are developing a website and need CORS. 
+    Your website JS code must pass optional "Origin" header containing your website URL.
 
 **Example HTTP response header**
 
