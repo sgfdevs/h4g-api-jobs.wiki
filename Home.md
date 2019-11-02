@@ -124,7 +124,7 @@ The response is a JSON array of JSON objects. Each JSON object is an event recor
   <tr>
     <td>id</td>
     <td>number</td>
-    <td>The ID for this event</td>
+    <td>Unique ID for this event.</td>
   </tr>
   <tr>
     <td>date_begin</td>
@@ -179,12 +179,12 @@ The response is a JSON array of JSON objects. Each JSON object is an event recor
   <tr>
     <td>url</td>
     <td>string</td>
-    <td>URL to event posting</td>
+    <td>URL of the original event posting</td>
   </tr>
   <tr>
     <td>url_image</td>
     <td>string</td>
-    <td>URL to event image</td>
+    <td>URL of the original event image</td>
   </tr>
   <tr>
     <td>created_at</td>
@@ -300,7 +300,7 @@ JSON Output Documentation
   <tr>
     <td>id</td>
     <td>number</td>
-    <td>The ID for this event</td>
+    <td>Unique ID for this job</td>
   </tr>
   <tr>
     <td>date_posted</td>
@@ -318,9 +318,9 @@ JSON Output Documentation
     <td>The date job listing expired. Do not show the event after this date. Format "YYYY-MM-DD"</td>
   </tr>
   <tr>
-    <td>employer_id</td>
-    <td>string</td>
-    <td>DEPRECATED - DO NOT USE</td>
+    <td>_employer_id_</td>
+    <td>_string_</td>
+    <td>_DEPRECATED - DO NOT USE - SEE EMPLOYER OBJECT BELOW_</td>
   </tr>
   <tr>
     <td>employer</td>
@@ -365,17 +365,17 @@ JSON Output Documentation
   <tr>
     <td>data_source</td>
     <td>string</td>
-    <td>Name of data source</td>
+    <td>Name of data source for this job record</td>
   </tr>
   <tr>
     <td>data_site</td>
     <td>string</td>
-    <td>Domain of data source</td>
+    <td>Domain of data source for this job record</td>
   </tr>
   <tr>
     <td>url</td>
     <td>string</td>
-    <td>URL to job posting</td>
+    <td>URL of the original job posting</td>
   </tr>
   <tr>
     <td>created_at</td>
